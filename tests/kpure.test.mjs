@@ -25,6 +25,7 @@ import { isValidReference, makeOrderReference, makeReference } from '../src/lib/
 import { SERVICE_OPTIONS, SUPPORT_TOPICS, makeRequestRef } from '../src/lib/tickets.js'
 import { verifyTurnstileToken } from '../src/lib/cloudflare.js'
 import { BRAND_LOGO_URL, DEFAULT_OG_IMAGE_URL } from '../src/lib/seo.js'
+import { playKPureIntro } from '../src/components/home/kpureIntroAnimation.js'
 
 const ROOT_DIR = process.cwd()
 const CATALOG_PATH = path.join(ROOT_DIR, 'src', 'data', 'catalog.json')
@@ -266,4 +267,103 @@ test('built Next.js HTML, sitemap, and robots artifacts match KPure scope when p
 
   const manifest = JSON.parse(fs.readFileSync(path.join(NEXT_APP_DIR, 'manifest.webmanifest.body'), 'utf8'))
   assert.equal(manifest.theme_color, '#0D2137')
+})
+
+test('playKPureIntro positions K off left edge, PURE off right edge, collides in center, and exits upward', () => {
+  const makeEl = (id, rect) => ({
+    id,
+    style: {},
+    classList: { remove() {}, add() {} },
+    querySelector() { return null },
+    getBoundingClientRect: () => rect,
+  })
+
+  const overlay = makeEl('start-overlay', { left: 0, top: 0, right: 1280, bottom: 800, width: 1280, height: 800 })
+  const backdrop = makeEl('start-backdrop', { left: 0, top: 0, right: 1280, bottom: 800, width: 1280, height: 800 })
+  const bloom = makeEl('start-reveal-bloom', { left: 0, top: 0, right: 1280, bottom: 800, width: 1280, height: 800 })
+  const flightStage = makeEl('start-logo-flight', { left: 0, top: 0, right: 1280, bottom: 800, width: 1280, height: 800 })
+  const burst = makeEl('start-collision-burst', { left: 520, top: 280, right: 760, bottom: 520, width: 240, height: 240 })
+  const wordGroup = makeEl('start-wordmark-group', { left: 340, top: 310, right: 940, bottom: 490, width: 600, height: 180 })
+  const letterK = makeEl('start-letter-k', { left: 340, top: 310, right: 460, bottom: 490, width: 120, height: 180 })
+  const wordPure = makeEl('start-word-pure', { left: 460, top: 310, right: 940, bottom: 490, width: 480, height: 180 })
+
+  const byId = new Map(
+    [overlay, backdrop, bloom, flightStage, burst, wordGroup, letterK, wordPure].map((el) => [el.id, el])
+  )
+
+  const sets = []
+  const tweens = []
+  let timelineKilled = false
+
+  const mockGsap = {
+    set(targets, vars) {
+      sets.push({ targets, vars })
+    },
+    timeline(opts = {}) {
+      const api = {
+        opts,
+        to(target, vars, at) {
+          tweens.push({ target, vars, at })
+          return api
+        },
+        call(fn, args, at) {
+          tweens.push({ call: fn, args, at })
+          return api
+        },
+        kill() {
+          timelineKilled = true
+        },
+      }
+      return api
+    },
+  }
+
+  const prevWindow = globalThis.window
+  const prevDocument = globalThis.document
+  const prevGetComputedStyle = globalThis.getComputedStyle
+
+  try {
+    globalThis.window = { innerWidth: 1280, innerHeight: 800 }
+    globalThis.document = {
+      documentElement: {},
+      getElementById: (id) => byId.get(id) || null,
+    }
+    globalThis.getComputedStyle = () => ({ getPropertyValue: () => '#0D2137' })
+
+    let heroRevealed = false
+    let completed = false
+    const ctrl = playKPureIntro(
+      mockGsap,
+      { overlay, backdrop, bloom, flightStage, burst, wordGroup, letterK, wordPure },
+      {
+        onRevealHero: () => { heroRevealed = true },
+        onComplete: () => { completed = true },
+      }
+    )
+
+    const kLaunchSet = sets.find((s) => s.targets === letterK && s.vars.visibility === 'visible')
+    const pureLaunchSet = sets.find((s) => s.targets === wordPure && s.vars.visibility === 'visible')
+    assert.ok(kLaunchSet && kLaunchSet.vars.x === -508)
+    assert.ok(pureLaunchSet && pureLaunchSet.vars.x === 868)
+
+    const kImpact = tweens.find((t) => t.target === letterK && t.vars.x === 0)
+    const pureImpact = tweens.find((t) => t.target === wordPure && t.vars.x === 0)
+    assert.ok(kImpact && pureImpact)
+    assert.equal(kImpact.at, pureImpact.at)
+
+    const groupExit = tweens.find((t) => t.target === wordGroup && t.vars.y < 0)
+    assert.ok(groupExit && groupExit.vars.y === -580)
+
+    const backdropExit = tweens.find((t) => t.target === backdrop && t.vars.yPercent === -100)
+    assert.ok(backdropExit)
+
+    assert.equal(heroRevealed, false)
+    assert.equal(completed, false)
+    ctrl.kill()
+    assert.equal(timelineKilled, true)
+  } finally {
+    globalThis.window = prevWindow
+    globalThis.document = prevDocument
+    globalThis.getComputedStyle = prevGetComputedStyle
+  }
 })

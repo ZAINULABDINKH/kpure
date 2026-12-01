@@ -99,13 +99,6 @@
   opacity: 0;
 }
 
-@media (max-width: 767px) {
-  .header-logo--intro-pending .header-logo-mark,
-  .header-logo--intro-pending .header-logo-wordmark {
-    opacity: 1;
-  }
-}
-
 html[data-intro="skip"] .header-logo--intro-pending .header-logo-mark,
 html[data-intro="skip"] .header-logo--intro-pending .header-logo-wordmark {
   opacity: 1;

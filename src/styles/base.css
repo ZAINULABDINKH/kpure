@@ -103,7 +103,7 @@ html.lenis body {
   }
 }
 
-/* ─── START REVEAL OVERLAY (Desktop & Tablet only) ─── */
+/* ─── START REVEAL OVERLAY ─── */
 #start-overlay {
   position: fixed;
   top: 0;
@@ -114,12 +114,6 @@ html.lenis body {
   z-index: 9998;
   background: transparent;
   pointer-events: none;
-}
-
-@media (max-width: 767px) {
-  #start-overlay {
-    display: none !important;
-  }
 }
 
 html[data-intro="skip"] #start-overlay {
@@ -207,7 +201,7 @@ html[data-intro="skip"] #start-overlay {
   align-items: baseline;
   justify-content: center;
   font-family: var(--font-heading, 'Space Grotesk', sans-serif);
-  font-size: clamp(5rem, 15.5vw, 13.5rem);
+  font-size: clamp(3.6rem, 15.5vw, 13.5rem);
   font-weight: 800;
   line-height: 0.92;
   letter-spacing: -0.045em;
@@ -219,8 +213,7 @@ html[data-intro="skip"] #start-overlay {
 #start-letter-k {
   display: inline-block;
   color: var(--secondary);
-  opacity: 0;
-  transform: translate3d(-72vw, 0, 0);
+  visibility: hidden;
   will-change: transform, opacity;
 }
 
@@ -228,8 +221,7 @@ html[data-intro="skip"] #start-overlay {
   display: inline-block;
   margin-left: -0.045em;
   color: var(--white);
-  opacity: 0;
-  transform: translate3d(75vw, 0, 0);
+  visibility: hidden;
   will-change: transform, opacity;
 }
 

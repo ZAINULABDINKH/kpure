@@ -1,7 +1,8 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
-import IntroOverlay, { playKPureIntro } from './IntroOverlay'
+import IntroOverlay from './IntroOverlay'
+import { playKPureIntro } from './kpureIntroAnimation'
 
 function revealHeaderAndHeroInstant() {
   const overlay = document.getElementById('start-overlay')
@@ -213,7 +214,11 @@ export default function HomeEffects() {
     }
 
     function prepareHeroSplit(SplitType) {
-      return splitTitleWords(SplitType, document.getElementById('home-hero-title'))
+      try {
+        return splitTitleWords(SplitType, document.getElementById('home-hero-title'))
+      } catch {
+        return null
+      }
     }
 
     function animateHero(gsap, splitWords) {
@@ -663,10 +668,6 @@ export default function HomeEffects() {
 
     async function init() {
       const isMobileViewport = window.matchMedia('(max-width: 767px)').matches
-      if (isMobileViewport) {
-        initMobileLightweight()
-        return
-      }
 
       delete document.documentElement.dataset.intro
       delete document.documentElement.dataset.homeLite
@@ -682,6 +683,16 @@ export default function HomeEffects() {
       gsapInstance = gsap
       const SplitType = SplitTypeModule.default
       gsap.config({ nullTargetWarn: false })
+
+      if (isMobileViewport) {
+        startTl = playKPureIntro(gsap, introOverlayRefs.current, {
+          onRevealHero: () => { if (!isCancelled) animateHero(gsap, null) },
+          onComplete: () => {
+            if (!isCancelled) initMobileLightweight()
+          },
+        })
+        return
+      }
 
       const deferredModulesPromise = Promise.all([
         import('gsap/ScrollTrigger'),
