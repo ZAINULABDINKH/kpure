@@ -247,6 +247,11 @@ test('built Next.js HTML, sitemap, and robots artifacts match KPure scope when p
     }
   }
 
+  const indexHtml = fs.readFileSync(path.join(NEXT_APP_DIR, 'index.html'), 'utf8')
+  assert.ok(indexHtml.includes('id="start-wordmark-group"'))
+  assert.ok(indexHtml.includes('id="start-letter-k"'))
+  assert.ok(indexHtml.includes('id="start-word-pure"'))
+
   assert.equal(fs.existsSync(path.join(NEXT_APP_DIR, 'dashboard.html')), false)
   assert.equal(fs.existsSync(path.join(NEXT_APP_DIR, 'account.html')), false)
 

@@ -1,7 +1,5 @@
 'use client'
 
-import KPureCircularMark from '../common/KPureCircularMark'
-
 function getActivePrimaryHex() {
   if (typeof window === 'undefined') return '#0D2137'
   return getComputedStyle(document.documentElement).getPropertyValue('--primary').trim() || '#0D2137'
@@ -22,29 +20,64 @@ function revealNavbarInstant(gsap) {
   }
 }
 
+function revealNavbarGradual(gsap, timeline, at, isKilledRef) {
+  const headerLogo = document.getElementById('header-logo')
+  const dockMark = headerLogo?.querySelector('[data-kpure-dock-mark]')
+  const wordmark = headerLogo?.querySelector('.header-logo-wordmark')
+
+  timeline.call(
+    () => {
+      if (isKilledRef()) return
+      if (dockMark) gsap.set(dockMark, { opacity: 0, scale: 0.9, force3D: true })
+      if (wordmark) gsap.set(wordmark, { opacity: 0, y: 6, force3D: true })
+      if (headerLogo) headerLogo.classList.remove('header-logo--intro-pending')
+    },
+    null,
+    at
+  )
+
+  if (dockMark) {
+    timeline.to(
+      dockMark,
+      { opacity: 1, scale: 1, duration: 0.28, ease: 'power3.out', force3D: true },
+      at + 0.02
+    )
+  }
+  if (wordmark) {
+    timeline.to(
+      wordmark,
+      { opacity: 1, y: 0, duration: 0.28, ease: 'power3.out', force3D: true },
+      at + 0.04
+    )
+  }
+}
+
 export function playKPureIntro(gsap, refs, { onRevealHero, onComplete } = {}) {
   const {
     overlay,
     backdrop,
     bloom,
     flightStage,
-    logoBox,
-    inner,
-    rim,
-    slosh,
-    waterLevel,
-    counterTilt,
-    counterY,
-    shimmer,
-    waveBack,
-    waveFront,
-    glow,
+    burst,
+    wordGroup,
+    letterK,
+    wordPure,
   } = refs || {}
 
   const isMobileViewport =
     typeof window !== 'undefined' && window.matchMedia('(max-width: 767px)').matches
+  const prefersReducedMotion =
+    typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-  if (isMobileViewport || !overlay || !backdrop || !logoBox) {
+  if (
+    isMobileViewport ||
+    prefersReducedMotion ||
+    !overlay ||
+    !backdrop ||
+    !wordGroup ||
+    !letterK ||
+    !wordPure
+  ) {
     if (overlay) overlay.style.display = 'none'
     revealNavbarInstant(gsap)
     onRevealHero?.()
@@ -53,131 +86,113 @@ export function playKPureIntro(gsap, refs, { onRevealHero, onComplete } = {}) {
   }
 
   let isKilled = false
-  let dockTl = null
   const activePrimary = getActivePrimaryHex()
+  const vw = window.innerWidth || 1280
+  const vh = window.innerHeight || 800
+
+  // Forcefully launch K from off-screen left and PURE from off-screen right.
+  const leftStartX = -Math.round(vw * 0.72)
+  const rightStartX = Math.round(vw * 0.75)
+  const exitUpY = -Math.round(vh * 0.78)
+  const seamOffsetX = Math.round(letterK.offsetWidth - wordGroup.offsetWidth / 2)
 
   gsap.set(overlay, { display: 'block', opacity: 1 })
   gsap.set(backdrop, { yPercent: 0, backgroundColor: activePrimary, force3D: true })
-  gsap.set(bloom, { opacity: 0, scale: 0.7, force3D: true })
-  gsap.set(flightStage, { opacity: 1 })
-  gsap.set(logoBox, { x: 0, y: 0, scale: 1, rotation: 0, opacity: 1, transformOrigin: 'center center', force3D: true })
-  gsap.set(inner, { opacity: 0, scale: 0.74, y: 8, transformOrigin: 'center center', force3D: true })
-  gsap.set(rim, { opacity: 0 })
-  gsap.set(slosh, { rotation: 0, transformOrigin: 'center center', force3D: true })
-  gsap.set(waterLevel, { yPercent: 86, force3D: true })
-  if (counterTilt) gsap.set(counterTilt, { rotation: 0, transformOrigin: 'center center', force3D: true })
-  if (counterY) gsap.set(counterY, { yPercent: -86, force3D: true })
-  if (shimmer) gsap.set(shimmer, { opacity: 0.34, x: -4, rotation: -5, transformOrigin: 'center center', force3D: true })
-  gsap.set(glow, { opacity: 0 })
+  if (bloom) gsap.set(bloom, { opacity: 0, scale: 0.65, force3D: true })
+  if (burst) gsap.set(burst, { x: seamOffsetX, y: 0, opacity: 0, scale: 0.22, force3D: true })
+  if (flightStage) gsap.set(flightStage, { opacity: 1 })
 
-  const waveBackLoop = gsap.fromTo(waveBack, { xPercent: -50, force3D: true }, { xPercent: 0, duration: 0.9, ease: 'none', repeat: -1, force3D: true })
-  const waveFrontLoop = gsap.fromTo(waveFront, { xPercent: 0, force3D: true }, { xPercent: -50, duration: 0.7, ease: 'none', repeat: -1, force3D: true })
+  gsap.set(wordGroup, {
+    x: 0,
+    y: 0,
+    scaleX: 1,
+    scaleY: 1,
+    opacity: 1,
+    transformOrigin: 'center center',
+    force3D: true,
+  })
+  gsap.set(letterK, {
+    x: leftStartX,
+    y: 0,
+    skewX: -14,
+    scaleX: 1.16,
+    opacity: 1,
+    transformOrigin: 'right center',
+    force3D: true,
+  })
+  gsap.set(wordPure, {
+    x: rightStartX,
+    y: 0,
+    skewX: 14,
+    scaleX: 1.14,
+    opacity: 1,
+    transformOrigin: 'left center',
+    force3D: true,
+  })
 
-  const pauseWaterLoops = () => {
-    waveBackLoop.pause()
-    waveFrontLoop.pause()
+  const tl = gsap.timeline({
+    onComplete: () => {
+      overlay.style.display = 'none'
+      const headerLogo = document.getElementById('header-logo')
+      const dockMark = headerLogo?.querySelector('[data-kpure-dock-mark]')
+      const wordmark = headerLogo?.querySelector('.header-logo-wordmark')
+      if (dockMark) gsap.set(dockMark, { clearProps: 'transform,opacity' })
+      if (wordmark) gsap.set(wordmark, { clearProps: 'transform,opacity' })
+      if (!isKilled) onComplete?.()
+    },
+  })
+
+  // Phase 1 (0.02s -> 0.44s): Forceful inward acceleration from left and right edges.
+  tl.to(letterK, { x: 0, duration: 0.42, ease: 'power3.in', force3D: true }, 0.02)
+    .to(wordPure, { x: 0, duration: 0.42, ease: 'power3.in', force3D: true }, 0.02)
+
+    // Phase 2 (0.44s): Center collision physics (upright snap, compression & spring rebound).
+    .to(letterK, { skewX: 0, scaleX: 1, duration: 0.14, ease: 'power4.out', force3D: true }, 0.44)
+    .to(wordPure, { skewX: 0, scaleX: 1, duration: 0.14, ease: 'power4.out', force3D: true }, 0.44)
+    .to(
+      wordGroup,
+      { scaleX: 0.9, scaleY: 1.08, duration: 0.06, ease: 'power2.out', force3D: true },
+      0.44
+    )
+    .to(
+      wordGroup,
+      { scaleX: 1, scaleY: 1, duration: 0.28, ease: 'back.out(2.6)', force3D: true },
+      0.5
+    )
+
+  if (burst) {
+    tl.to(burst, { opacity: 0.95, duration: 0.04 }, 0.44).to(
+      burst,
+      { scale: 2.2, opacity: 0, duration: 0.44, ease: 'power3.out', force3D: true },
+      0.45
+    )
   }
 
-  const launchDockFlight = () => {
-    if (isKilled) return
-    const headerLogo = document.getElementById('header-logo')
-    const dockMark = headerLogo?.querySelector('[data-kpure-dock-mark]')
-    const wordmark = headerLogo?.querySelector('.header-logo-wordmark')
-    const ripple = headerLogo?.querySelector('#header-dock-ripple')
-    const targetEl = dockMark || headerLogo
-
-    if (!targetEl) {
-      dockTl = gsap.to(flightStage, {
-        opacity: 0,
-        duration: 0.25,
-        onComplete: () => {
-          overlay.style.display = 'none'
-          revealNavbarInstant(gsap)
-          if (!isKilled) onComplete?.()
-        },
-      })
-      return
-    }
-
-    const startRect = logoBox.getBoundingClientRect()
-    const endRect = targetEl.getBoundingClientRect()
-    const dx = endRect.left + endRect.width / 2 - (startRect.left + startRect.width / 2)
-    const dy = endRect.top + endRect.height / 2 - (startRect.top + startRect.height / 2)
-    const targetScale = startRect.width > 0 ? endRect.width / startRect.width : 0.18
-
-    dockTl = gsap.timeline({
-      onComplete: () => {
-        overlay.style.display = 'none'
-        if (dockMark) gsap.set(dockMark, { clearProps: 'transform,opacity' })
-        if (wordmark) gsap.set(wordmark, { clearProps: 'transform,opacity' })
-        if (!isKilled) onComplete?.()
-      },
-    })
-
-    dockTl
-      .to(logoBox, { x: dx, y: dy, scale: targetScale, duration: 0.56, ease: 'power3.inOut', force3D: true }, 0)
-      .call(
-        () => {
-          if (isKilled) return
-          if (dockMark) gsap.set(dockMark, { opacity: 0, scale: 1, force3D: true })
-          if (wordmark) gsap.set(wordmark, { opacity: 0, x: -6, force3D: true })
-          if (ripple) gsap.set(ripple, { opacity: 0 })
-          if (headerLogo) headerLogo.classList.remove('header-logo--intro-pending')
-        },
-        null,
-        0.42
-      )
-
-    if (wordmark) dockTl.to(wordmark, { opacity: 1, x: 0, duration: 0.3, ease: 'power3.out', force3D: true }, 0.44)
-    if (dockMark) dockTl.to(dockMark, { opacity: 1, duration: 0.16, ease: 'sine.out' }, 0.46)
-    dockTl.to(logoBox, { opacity: 0, duration: 0.16, ease: 'sine.out' }, 0.48)
+  if (bloom) {
+    tl.to(
+      bloom,
+      { opacity: 0.34, scale: 1.05, duration: 0.16, ease: 'power2.out', force3D: true },
+      0.44
+    ).to(
+      bloom,
+      { opacity: 0, scale: 1.25, duration: 0.28, ease: 'power2.inOut', force3D: true },
+      0.6
+    )
   }
 
-  const startTl = gsap.timeline()
-  startTl
-    .to(inner, { opacity: 1, scale: 1, y: 0, duration: 0.34, ease: 'back.out(1.6)', force3D: true }, 0.02)
-    .to(rim, { opacity: 1, duration: 0.2, ease: 'power2.out' }, 0.08)
-    .to(waterLevel, { yPercent: 0, duration: 0.9, ease: 'power2.inOut', force3D: true }, 0.14)
+  // Phase 3 (0.82s -> 1.44s): Unified KPURE lifts upward and exits the screen, followed by backdrop curtain.
+  tl.to(wordGroup, { y: exitUpY, duration: 0.54, ease: 'power4.inOut', force3D: true }, 0.82)
+    .to(backdrop, { yPercent: -100, duration: 0.54, ease: 'power4.inOut', force3D: true }, 0.88)
+    .call(() => {
+      if (!isKilled) onRevealHero?.()
+    }, null, 1.02)
 
-  if (counterY) {
-    startTl.to(counterY, { yPercent: 0, duration: 0.9, ease: 'power2.inOut', force3D: true }, 0.14)
-  }
-
-  const sloshSteps = [
-    { angle: -6, duration: 0.22, ease: 'sine.inOut', at: 0.16 },
-    { angle: 5, duration: 0.24, ease: 'sine.inOut', at: 0.38 },
-    { angle: -2.5, duration: 0.22, ease: 'sine.inOut', at: 0.62 },
-    { angle: 0, duration: 0.16, ease: 'power2.out', at: 0.84 },
-  ]
-
-  for (const { angle, duration, ease, at } of sloshSteps) {
-    startTl.to(slosh, { rotation: angle, duration, ease, force3D: true }, at)
-    if (counterTilt) startTl.to(counterTilt, { rotation: -angle, duration, ease, force3D: true }, at)
-  }
-
-  if (shimmer) {
-    startTl
-      .to(shimmer, { x: 4, rotation: 5, duration: 0.44, ease: 'sine.inOut', force3D: true }, 0.14)
-      .to(shimmer, { x: 0, rotation: 0, opacity: 0, duration: 0.22, ease: 'power2.out', force3D: true }, 0.84)
-  }
-
-  startTl
-    .to(glow, { opacity: 0.75, duration: 0.12, ease: 'power2.out' }, 1.0)
-    .to(glow, { opacity: 0, duration: 0.18, ease: 'power2.inOut' }, 1.12)
-    .call(pauseWaterLoops, null, 1.08)
-    .to(bloom, { opacity: 0.22, scale: 1.12, duration: 0.16, ease: 'power2.out', force3D: true }, 1.08)
-    .to(bloom, { opacity: 0, duration: 0.22, ease: 'power2.inOut' }, 1.24)
-    .to(backdrop, { yPercent: -100, duration: 0.5, ease: 'power4.inOut', force3D: true }, 1.12)
-    .call(() => { if (!isKilled) onRevealHero?.() }, null, 1.24)
-    .call(launchDockFlight, null, 1.28)
+  revealNavbarGradual(gsap, tl, 1.18, () => isKilled)
 
   return {
     kill: () => {
       isKilled = true
-      waveBackLoop.kill()
-      waveFrontLoop.kill()
-      startTl.kill()
-      dockTl?.kill()
+      tl.kill()
     },
   }
 }
@@ -193,20 +208,14 @@ export default function IntroOverlay({ overlayRefs }) {
       <div id="start-reveal-bloom" ref={assign('bloom')} />
 
       <div id="start-logo-flight" ref={assign('flightStage')}>
-        <div id="start-logo-box" ref={assign('logoBox')}>
-          <KPureCircularMark
-            mode="intro"
-            innerRef={assign('inner')}
-            rimRef={assign('rim')}
-            sloshRef={assign('slosh')}
-            waterLevelRef={assign('waterLevel')}
-            counterTiltRef={assign('counterTilt')}
-            counterYRef={assign('counterY')}
-            shimmerRef={assign('shimmer')}
-            waveBackRef={assign('waveBack')}
-            waveFrontRef={assign('waveFront')}
-            glowRef={assign('glow')}
-          />
+        <div id="start-collision-burst" ref={assign('burst')} />
+        <div id="start-wordmark-group" ref={assign('wordGroup')}>
+          <span id="start-letter-k" ref={assign('letterK')}>
+            K
+          </span>
+          <span id="start-word-pure" ref={assign('wordPure')}>
+            PURE
+          </span>
         </div>
       </div>
     </div>
