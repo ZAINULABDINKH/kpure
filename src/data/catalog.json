@@ -1,0 +1,404 @@
+{
+  "brand_scope": "kpure-only",
+  "branch": "Lahore",
+  "root_categories": [
+    {
+      "id": 18,
+      "name": "RO Systems & Plants",
+      "slug": "ro-plant",
+      "path": "/ro-plant",
+      "segments": ["ro-plant"],
+      "depth": 1,
+      "count": 2,
+      "actual_product_count": 2,
+      "short_summary": "Seven-stage reverse osmosis systems engineered in Vietnam for Pakistani household water conditions, distributed and supported from our Lahore branch.",
+      "image": {
+        "src": "/images/products/kpure/stand-gauge/01-complete-kit-640.webp",
+        "thumbnail": "/images/products/kpure/stand-gauge/01-complete-kit-320.webp",
+        "alt": "KPure 100 GPD 7 Stage Reverse Osmosis Plant complete household filtration system",
+        "name": "KPure RO Systems & Plants"
+      },
+      "subcategories": [
+        {
+          "id": 25,
+          "name": "Domestic 7-Stage RO Plants",
+          "slug": "domestic-ro-plant",
+          "path": "/ro-plant/domestic-ro-plant",
+          "segments": ["ro-plant", "domestic-ro-plant"],
+          "depth": 2,
+          "count": 2,
+          "actual_product_count": 2,
+          "short_summary": "Complete 100 GPD household reverse osmosis units built around 7 purification stages for tap and boring water up to 2000 ppm TDS.",
+          "image": {
+            "src": "/images/products/kpure/wall-hanging/01-complete-kit-640.webp",
+            "thumbnail": "/images/products/kpure/wall-hanging/01-complete-kit-320.webp",
+            "alt": "KPure 100 GPD 7 Stage Domestic RO Plant options in Pakistan",
+            "name": "Domestic 7-Stage RO Plants"
+          },
+          "subcategories": []
+        }
+      ]
+    }
+  ],
+  "flat_categories": [
+    {
+      "id": 18,
+      "name": "RO Systems & Plants",
+      "slug": "ro-plant",
+      "path": "/ro-plant",
+      "segments": ["ro-plant"],
+      "depth": 1,
+      "count": 2,
+      "actual_product_count": 2,
+      "parent_id": null,
+      "parent": null,
+      "ancestors": [],
+      "descendant_slugs": ["ro-plant", "domestic-ro-plant"],
+      "image": {
+        "src": "/images/products/kpure/stand-gauge/01-complete-kit-640.webp",
+        "thumbnail": "/images/products/kpure/stand-gauge/01-complete-kit-320.webp",
+        "alt": "KPure 100 GPD 7 Stage RO Systems in Pakistan",
+        "name": "KPure RO Systems & Plants"
+      },
+      "hero_heading": "KPure Reverse Osmosis Systems for Clean Daily Drinking Water",
+      "hero_subtitle": "Vietnam-manufactured 100 GPD seven-stage RO units engineered for high-TDS domestic supplies, backed by direct spares and water testing in Lahore.",
+      "short_summary": "Seven-stage reverse osmosis systems engineered in Vietnam for Pakistani household water conditions, distributed and supported from our Lahore branch.",
+      "sidebar_guide": {
+        "title": "Selecting Your KPure Configuration",
+        "items": [
+          {
+            "label": "Floor Stand + Gauge",
+            "text": "Ideal for under-counter cabinets or tiled floors where direct pressure inspection helps monitor cartridge condition."
+          },
+          {
+            "label": "Wall-Mounted Model",
+            "text": "Designed for compact kitchens where counter and floor clearance must stay open."
+          },
+          {
+            "label": "Shared 7-Stage Core",
+            "text": "Both units run a 100 GPD RO membrane (up to 2000 TDS), KPure booster pump, mineral stage, and bio-ceramic finish."
+          }
+        ]
+      },
+      "subcategories": [
+        {
+          "id": 25,
+          "name": "Domestic 7-Stage RO Plants",
+          "slug": "domestic-ro-plant",
+          "path": "/ro-plant/domestic-ro-plant",
+          "segments": ["ro-plant", "domestic-ro-plant"],
+          "depth": 2,
+          "count": 2,
+          "actual_product_count": 2,
+          "short_summary": "Complete 100 GPD household reverse osmosis units built around 7 purification stages for tap and boring water up to 2000 ppm TDS.",
+          "image": {
+            "src": "/images/products/kpure/wall-hanging/01-complete-kit-640.webp",
+            "thumbnail": "/images/products/kpure/wall-hanging/01-complete-kit-320.webp",
+            "alt": "KPure 100 GPD 7 Stage Domestic RO Plant models",
+            "name": "Domestic 7-Stage RO Plants"
+          },
+          "subcategories": []
+        }
+      ],
+      "description_html": "<h2>Engineered for Everyday Pakistani Household Water</h2><p>KPure reverse osmosis systems bring single-factory Vietnam manufacturing together with practical serviceability for households dealing with brackish boring water, seasonal municipal turbidity, or hard salt deposits. Every complete box arrives ready for installation with seven sequential filtration cartridges, a 100 GPD RO membrane, pressurized storage tank, dedicated dispensing faucet, food-grade tubing, and a KPure booster pump covered by a 1-year warranty.</p><h2>Why 7 Stages With Mineral &amp; Bio-Ceramic Conditioning</h2><p>Standard five-stage reverse osmosis lowers total dissolved solids reliably, while KPure adds two post-membrane stages to refine everyday palatability. After sediment (PPF) and dual activated carbon (GAC and CTO) pre-filters protect the 100 GPD membrane, post-carbon removes residual taste before natural mineral media and a bio-ceramic finishing cartridge condition the water prior to reaching your glass.</p><h2>Free Water Check at Our Lahore Counter</h2><p>Before committing to a unit or replacing cartridges, bring a small bottle of your kitchen or boring tap water to <strong>91-A Ferozpur Road, Lahore</strong> (Saturday to Thursday, 9:00 AM to 7:00 PM). Our technicians check raw TDS, hardness, pH, and arsenic parameters strips on the spot so you know your baseline readings clearly.</p>",
+      "faqs": [
+        {
+          "question": "What feed water TDS can KPure 100 GPD RO plants treat?",
+          "answer": "Both KPure 100 GPD systems use a reverse osmosis membrane rated for feed water up to 2000 ppm TDS."
+        },
+        {
+          "question": "What is the practical difference between the two KPure models?",
+          "answer": "Both deliver the same 7-stage, 100 GPD filtration core and Vietnam build quality. The Rs. 36,000 variant adds a protective floor stand and glycerin-style pressure gauge, whereas the Rs. 34,000 variant mounts flush on the kitchen wall to save counter space."
+        },
+        {
+          "question": "What warranty covers KPure domestic RO systems?",
+          "answer": "The included KPure booster pump carries a 1-year warranty. Filter cartridges and the RO membrane are consumable parts whose lifespan varies with local feed-water silt and timely pre-filter maintenance."
+        },
+        {
+          "question": "How is nationwide delivery handled across Pakistan?",
+          "answer": "We offer free courier delivery nationwide from our Lahore fulfillment desk. Orders are confirmed on phone or WhatsApp with PKR 20,000 advance payment and the remaining balance settled on delivery."
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "name": "Domestic 7-Stage RO Plants",
+      "slug": "domestic-ro-plant",
+      "path": "/ro-plant/domestic-ro-plant",
+      "segments": ["ro-plant", "domestic-ro-plant"],
+      "depth": 2,
+      "count": 2,
+      "actual_product_count": 2,
+      "parent_id": 18,
+      "parent": {
+        "id": 18,
+        "name": "RO Systems & Plants",
+        "slug": "ro-plant",
+        "path": "/ro-plant"
+      },
+      "ancestors": [
+        {
+          "id": 18,
+          "name": "RO Systems & Plants",
+          "slug": "ro-plant",
+          "path": "/ro-plant"
+        }
+      ],
+      "descendant_slugs": ["domestic-ro-plant"],
+      "image": {
+        "src": "/images/products/kpure/wall-hanging/01-complete-kit-640.webp",
+        "thumbnail": "/images/products/kpure/wall-hanging/01-complete-kit-320.webp",
+        "alt": "KPure 100 GPD 7 Stage Domestic RO Plants",
+        "name": "Domestic 7-Stage RO Plants"
+      },
+      "hero_heading": "Domestic 7-Stage RO Plants for Home Kitchens",
+      "hero_subtitle": "Compare KPure's stand-mounted gauge model and space-saving wall-hanging model — both built in Vietnam for feed water up to 2000 TDS.",
+      "short_summary": "Complete 100 GPD household reverse osmosis units built around 7 purification stages for tap and boring water up to 2000 ppm TDS.",
+      "sidebar_guide": {
+        "title": "Compare Domestic Models",
+        "items": [
+          {
+            "label": "With Stand & Pressure Gauge",
+            "text": "PKR 36,000 — Includes heavy floor stand and live operating pressure gauge."
+          },
+          {
+            "label": "Wall Hanging Model",
+            "text": "PKR 34,000 — Compact wall-bracket mount ideal for tight under-sink or wall spaces."
+          },
+          {
+            "label": "Nationwide Free Shipping",
+            "text": "Complete box ships with storage tank, faucet, tubing, and booster pump."
+          }
+        ]
+      },
+      "subcategories": [],
+      "description_html": "<h2>Comparing KPure's Two Domestic 7-Stage Models</h2><p>Both KPure domestic reverse osmosis units share identical purification chemistry: five-micron sediment screening, dual granular and block carbon adsorption, a 100 GPD semi-permeable membrane rated to 2000 ppm TDS, post-carbon polishing, mineral enrichment, and bio-ceramic conditioning.</p><table><thead><tr><th>Model</th><th>Mounting Style</th><th>Pressure Gauge</th><th>Price</th></tr></thead><tbody><tr><td>KPure 100 GPD 7 Stage RO Plant (With Stand &amp; Pressure Gauge, Made in Vietnam)</td><td>Freestanding metal stand</td><td>Included</td><td>PKR 36,000</td></tr><tr><td>KPure 100 GPD 7 Stage RO Plant (Wall Hanging Model, Made in Vietnam)</td><td>Wall-mount bracket</td><td>Not included</td><td>PKR 34,000</td></tr></tbody></table><h2>Routine Cartridge Care Keeps Membrane Life Predictable</h2><p>Across Lahore and surrounding areas where groundwater silt levels fluctuate by season, replacing the 5-micron PPF sediment cartridge monthly (or whenever visibly discoloured) protects the carbon block and 100 GPD membrane from premature clogging. GAC and CTO carbon stages are swapped every 3 months, while post-carbon, mineral, and bio-ceramic stages refresh annually.</p>",
+      "faqs": [
+        {
+          "question": "Are tank, faucet, and tubing included in the box?",
+          "answer": "Yes. Both domestic KPure RO models arrive as full installation kits containing the pressurized storage tank, dedicated sink faucet, food-grade tubing, seven cartridges, membrane, and KPure booster pump."
+        },
+        {
+          "question": "Does the 100 GPD membrane handle bore water in Lahore?",
+          "answer": "Yes, as long as raw feed TDS does not exceed 2000 ppm and pre-filters are replaced on schedule when suspended dirt or iron rust is present."
+        },
+        {
+          "question": "Can I book installation or filter servicing in Lahore?",
+          "answer": "Yes. Our Lahore branch at 91-A Ferozpur Road dispatches technicians for installation, pressure checks, and periodic filter service across Lahore."
+        }
+      ]
+    }
+  ],
+  "products": [
+    {
+      "id": 2763,
+      "title": "KPure 100 GPD 7 Stage RO Plant (With Stand & Pressure Gauge, Made in Vietnam)",
+      "slug": "kpure-100-gpd-7-stage-ro-plant-with-stand-gauge",
+      "canonical_path": "/ro-plant/domestic-ro-plant/kpure-100-gpd-7-stage-ro-plant-with-stand-gauge",
+      "sku": "KP-2763",
+      "status": "publish",
+      "is_in_stock": true,
+      "on_sale": false,
+      "price_regular": 36000,
+      "price_sale": null,
+      "currency": "PKR",
+      "brand": "KPure",
+      "stage_label": "7 Stage",
+      "spec_badge": "100 GPD",
+      "scale": "Domestic / Home",
+      "primary_category": {
+        "id": 25,
+        "name": "Domestic 7-Stage RO Plants",
+        "slug": "domestic-ro-plant",
+        "path": "/ro-plant/domestic-ro-plant",
+        "root_slug": "ro-plant",
+        "root_name": "RO Systems & Plants"
+      },
+      "category_slugs": ["domestic-ro-plant", "ro-plant"],
+      "all_categories": [
+        { "id": 18, "name": "RO Systems & Plants", "slug": "ro-plant" },
+        { "id": 25, "name": "Domestic 7-Stage RO Plants", "slug": "domestic-ro-plant" }
+      ],
+      "tags": [
+        { "id": 1822, "name": "KPure", "slug": "kpure" },
+        { "id": 1298, "name": "100 GPD RO Plant", "slug": "100-gpd-ro-plant" },
+        { "id": 1223, "name": "7 Stage RO Plant", "slug": "7-stage-ro-plant" },
+        { "id": 1824, "name": "Stand & Pressure Gauge", "slug": "stand-pressure-gauge" },
+        { "id": 1821, "name": "Made in Vietnam", "slug": "made-in-vietnam" }
+      ],
+      "card_summary": "Vietnam-built 7-stage domestic RO unit on a sturdy floor stand with a live pressure gauge, 100 GPD membrane (up to 2000 TDS), and complete installation kit.",
+      "short_description": "Engineered in Vietnam by Kaizen Hitech, this freestanding KPure 100 GPD 7-stage RO unit pairs a stable metal stand and front pressure gauge with mineral + bio-ceramic post-conditioning for feed water up to 2000 ppm TDS.",
+      "short_description_html": "<p>Engineered in Vietnam by Kaizen Hitech, this freestanding KPure 100 GPD 7-stage RO unit pairs a stable metal stand and front pressure gauge with mineral + bio-ceramic post-conditioning for feed water up to 2000 ppm TDS.</p>",
+      "what_it_does": "Purifies household municipal and high-TDS boring water up to 2000 ppm through seven stages while displaying real-time pump operating pressure on an integrated gauge.",
+      "where_it_is_used": "Home kitchens, under-sink floor spaces, pantry utilities, and small offices needing freestanding stability without drilling tile walls.",
+      "description_html": "<p>Built as an integrated home purification unit in Vietnam by Kaizen Hitech, the <strong>KPure 100 GPD 7 Stage RO Plant (With Stand &amp; Pressure Gauge, Made in Vietnam)</strong> combines freestanding frame stability with at-a-glance diagnostic feedback. Unlike bare wall brackets, the rigid stand keeps all lower filter housings off damp cabinet floors while the front pressure gauge lets homeowners verify booster pump pressure and detect early pre-filter clogging at a glance.</p><h2>Seven-Stage Purification Sequence</h2><table><thead><tr><th>Stage</th><th>Media / Cartridge</th><th>Primary Role</th><th>Typical Service Interval</th></tr></thead><tbody><tr><td>1</td><td>5-Micron PPF Sediment</td><td>Captures rust flakes, pipe scale, sand, and suspended silt</td><td>Up to 1 month (depending on turbidity)</td></tr><tr><td>2</td><td>GAC Granular Activated Carbon</td><td>Adsorbs dissolved chlorine, organics, and odour compounds</td><td>Every 3 months</td></tr><tr><td>3</td><td>CTO Extruded Carbon Block</td><td>Fine dechlorination and secondary chemical polishing before the membrane</td><td>Every 3 months</td></tr><tr><td>4</td><td>100 GPD RO Membrane</td><td>Separates dissolved salts and heavy TDS up to 2000 ppm feed water</td><td>When output noticeably slows or TDS rises</td></tr><tr><td>5</td><td>Post Carbon Inline Filter</td><td>Polishes clarity and neutralizes stored tank taste</td><td>Every 12 months</td></tr><tr><td>6</td><td>Post Mineral Cartridge</td><td>Restores balanced trace minerals for crisp household taste</td><td>Every 12 months</td></tr><tr><td>7</td><td>Bio-Ceramic Conditioning</td><td>Final conditioning stage engineered specifically for KPure units</td><td>Every 12 months</td></tr></tbody></table><h2>Stand &amp; Gauge Advantages for Everyday Homes</h2><ul><li><strong>Zero Wall Drilling Required:</strong> Freestanding metal frame sits securely inside kitchen cabinets or beside utility counters.</li><li><strong>Live System Visibility:</strong> Front-mounted pressure gauge shows immediately if choked sediment filters are starving the pump or membrane.</li><li><strong>Complete Turnkey Box:</strong> Ships with CE and SGS marked cartridges, pressurized storage tank, chrome faucet, tubing, and KPure booster pump (1-year pump warranty).</li></ul><h2>Technical Specifications</h2><table><thead><tr><th>Parameter</th><th>Specification</th></tr></thead><tbody><tr><td>Brand &amp; Manufacturer</td><td>KPure (Manufactured by Kaizen Hitech)</td></tr><tr><td>Origin</td><td>Made in Vietnam</td></tr><tr><td>Rated Membrane Capacity</td><td>100 GPD (7 Filtration Stages)</td></tr><tr><td>Feed Water TDS Rating</td><td>Up to 2000 ppm</td></tr><tr><td>Frame &amp; Instrumentation</td><td>Freestanding stand + front pressure gauge</td></tr><tr><td>Booster Pump Warranty</td><td>1 Year (KPure Booster Pump)</td></tr><tr><td>Included Accessories</td><td>Storage tank, sink faucet, feed fittings &amp; tubing</td></tr></tbody></table><h2>Ordering, Advance Payment &amp; Delivery</h2><p>Free nationwide delivery is included across Pakistan from our Lahore hub at <strong>91-A Ferozpur Road, Lahore</strong>. Orders require <strong>PKR 20,000 advance payment</strong> upon confirmation with the remaining <strong>PKR 16,000 settled at delivery</strong>. Walk-in buyers in Lahore can also request free tap-water TDS, hardness, and pH testing before pickup.</p>",
+      "faqs": [
+        {
+          "question": "Why choose the stand and pressure gauge version over the wall-hanging model?",
+          "answer": "Choose this version if you prefer placing the system inside a cabinet or on the floor without drilling tiles, and want a built-in pressure gauge to spot pre-filter pressure drops early."
+        },
+        {
+          "question": "What TDS range is supported by the 100 GPD membrane?",
+          "answer": "It is rated for feed water up to 2000 ppm TDS, making it suitable for most domestic Lahore boring and mixed municipal water lines."
+        },
+        {
+          "question": "What is inside the box when delivered?",
+          "answer": "You receive the pre-assembled 7-stage RO unit on its stand with pressure gauge, 100 GPD membrane, CE/SGS marked cartridges, pressurized storage tank, dispensing faucet, tubing, and KPure booster pump."
+        },
+        {
+          "question": "How does the 1-year pump warranty and payment split work?",
+          "answer": "The KPure booster pump carries a 1-year warranty. Orders confirm with PKR 20,000 advance payment and the remaining PKR 16,000 payable on delivery with free courier shipping across Pakistan."
+        },
+        {
+          "question": "How often should the sediment and carbon filters be changed?",
+          "answer": "Inspect and replace the Stage 1 PPF sediment filter roughly every month depending on local silt levels, change GAC and CTO carbon cartridges every 3 months, and refresh post-carbon, mineral, and bio-ceramic cartridges annually."
+        }
+      ],
+      "images": [
+        {
+          "id": 2764,
+          "original_url": "/images/products/kpure/stand-gauge/01-complete-kit-960.webp",
+          "local_path": "/images/products/kpure/stand-gauge/01-complete-kit-960.webp",
+          "alt": "KPure 100 GPD 7 Stage RO Plant With Stand and Pressure Gauge complete kit with storage tank and faucet",
+          "name": "Complete Kit — Stand & Pressure Gauge Model"
+        },
+        {
+          "id": 2765,
+          "original_url": "/images/products/kpure/stand-gauge/02-front-stand-960.webp",
+          "local_path": "/images/products/kpure/stand-gauge/02-front-stand-960.webp",
+          "alt": "Front view of KPure 100 GPD 7 Stage RO Plant mounted on metal stand with pressure gauge",
+          "name": "Front View with Pressure Gauge & Stand"
+        },
+        {
+          "id": 2766,
+          "original_url": "/images/products/kpure/stand-gauge/03-post-cartridges-960.webp",
+          "local_path": "/images/products/kpure/stand-gauge/03-post-cartridges-960.webp",
+          "alt": "Close-up of KPure Post Carbon, Post Mineral, and Bio-Ceramic conditioning cartridges",
+          "name": "Post-Treatment Cartridge Array"
+        },
+        {
+          "id": 2767,
+          "original_url": "/images/products/kpure/stand-gauge/04-rear-booster-960.webp",
+          "local_path": "/images/products/kpure/stand-gauge/04-rear-booster-960.webp",
+          "alt": "Rear frame view of KPure 100 GPD RO Plant showing filter housings and booster pump assembly",
+          "name": "Rear Booster Pump & Frame View"
+        }
+      ],
+      "featured_image": "/images/products/kpure/stand-gauge/01-complete-kit-640.webp",
+      "featured_image_url": "/images/products/kpure/stand-gauge/01-complete-kit-640.webp",
+      "meta_title": "KPure 100 GPD 7 Stage RO Plant (With Stand & Pressure Gauge) Price in Pakistan",
+      "meta_description": "Buy KPure 100 GPD 7 Stage RO Plant with Stand & Pressure Gauge (Made in Vietnam) in Pakistan for PKR 36,000. Handles up to 2000 TDS with 1-year pump warranty & free delivery.",
+      "attributes": [
+        { "name": "Capacity", "value": "100 GPD" },
+        { "name": "Stages", "value": "7 Stages (incl. Bio-Ceramic)" },
+        { "name": "Mounting", "value": "Floor Stand + Pressure Gauge" },
+        { "name": "Origin", "value": "Made in Vietnam" }
+      ]
+    },
+    {
+      "id": 2768,
+      "title": "KPure 100 GPD 7 Stage RO Plant (Wall Hanging Model, Made in Vietnam)",
+      "slug": "kpure-100-gpd-7-stage-ro-plant-wall-hanging",
+      "canonical_path": "/ro-plant/domestic-ro-plant/kpure-100-gpd-7-stage-ro-plant-wall-hanging",
+      "sku": "KP-2768",
+      "status": "publish",
+      "is_in_stock": true,
+      "on_sale": false,
+      "price_regular": 34000,
+      "price_sale": null,
+      "currency": "PKR",
+      "brand": "KPure",
+      "stage_label": "7 Stage",
+      "spec_badge": "100 GPD",
+      "scale": "Domestic / Home",
+      "primary_category": {
+        "id": 25,
+        "name": "Domestic 7-Stage RO Plants",
+        "slug": "domestic-ro-plant",
+        "path": "/ro-plant/domestic-ro-plant",
+        "root_slug": "ro-plant",
+        "root_name": "RO Systems & Plants"
+      },
+      "category_slugs": ["domestic-ro-plant", "ro-plant"],
+      "all_categories": [
+        { "id": 18, "name": "RO Systems & Plants", "slug": "ro-plant" },
+        { "id": 25, "name": "Domestic 7-Stage RO Plants", "slug": "domestic-ro-plant" }
+      ],
+      "tags": [
+        { "id": 1822, "name": "KPure", "slug": "kpure" },
+        { "id": 1298, "name": "100 GPD RO Plant", "slug": "100-gpd-ro-plant" },
+        { "id": 1223, "name": "7 Stage RO Plant", "slug": "7-stage-ro-plant" },
+        { "id": 1272, "name": "Wall Hanging RO Plant", "slug": "wall-hanging-ro-plant" },
+        { "id": 1821, "name": "Made in Vietnam", "slug": "made-in-vietnam" }
+      ],
+      "card_summary": "Compact wall-mounted 7-stage Vietnam RO unit delivering full 100 GPD purification up to 2000 ppm TDS while keeping kitchen counters clear.",
+      "short_description": "Streamlined for compact kitchens, the KPure 100 GPD 7-stage wall hanging model mounts cleanly above counters or inside utility alcoves — delivering identical Vietnam-built filtration at PKR 34,000.",
+      "short_description_html": "<p>Streamlined for compact kitchens, the KPure 100 GPD 7-stage wall hanging model mounts cleanly above counters or inside utility alcoves — delivering identical Vietnam-built filtration at PKR 34,000.</p>",
+      "what_it_does": "Mounts flush onto kitchen or utility walls to save counter space while purifying high-TDS water up to 2000 ppm across seven stages including mineral and bio-ceramic post-treatment.",
+      "where_it_is_used": "Apartments, compact modern kitchens, pantry walls, and residential utility corners where floor or counter clearance matters.",
+      "description_html": "<p>Designed for kitchens where counter and cabinet floor space is at a premium, the <strong>KPure 100 GPD 7 Stage RO Plant (Wall Hanging Model, Made in Vietnam)</strong> packs KPure's complete seven-stage reverse osmosis architecture onto a rigid wall-mount bracket. Manufactured in Vietnam by Kaizen Hitech, it offers the exact same membrane rejection capability (up to 2000 ppm TDS), CE/SGS marked cartridges, and 1-year booster pump warranty at an accessible PKR 34,000 price point.</p><h2>Seven-Stage Purification Breakdown</h2><table><thead><tr><th>Stage</th><th>Media / Cartridge</th><th>Primary Role</th><th>Typical Service Interval</th></tr></thead><tbody><tr><td>1</td><td>5-Micron PPF Sediment</td><td>Traps dust, rust scale, and suspended solids</td><td>Up to 1 month (varies with water silt)</td></tr><tr><td>2</td><td>GAC Granular Activated Carbon</td><td>Reduces free chlorine, organics, and surface odour</td><td>Every 3 months</td></tr><tr><td>3</td><td>CTO Carbon Block</td><td>Fine chemical and chlorine polishing ahead of the membrane</td><td>Every 3 months</td></tr><tr><td>4</td><td>100 GPD RO Membrane</td><td>Removes dissolved salts up to 2000 ppm feed TDS</td><td>When purified flow slows noticeably</td></tr><tr><td>5</td><td>Post Carbon Inline Filter</td><td>Final clarity &amp; storage-tank taste polishing</td><td>Every 12 months</td></tr><tr><td>6</td><td>Post Mineral Cartridge</td><td>Reintroduces beneficial drinking minerals</td><td>Every 12 months</td></tr><tr><td>7</td><td>Bio-Ceramic Conditioning</td><td>Final bio-ceramic finish exclusive to KPure 7-stage units</td><td>Every 12 months</td></tr></tbody></table><h2>Wall-Mounted Layout Highlights</h2><ul><li><strong>Zero Floor Footprint:</strong> Hangs cleanly on wall anchors so mopping under kitchen cabinets and routing drain lines stays unobstructed.</li><li><strong>Full Kit Included:</strong> Supplied with pressurized RO tank, dedicated sink faucet, food-grade tubing, and KPure booster pump (1-year warranty).</li><li><strong>Consistent Build Quality:</strong> Produced and quality-tested in the same Kaizen Hitech Vietnam facility as the stand-mounted KPure model.</li></ul><h2>Technical Specifications</h2><table><thead><tr><th>Parameter</th><th>Specification</th></tr></thead><tbody><tr><td>Brand &amp; Manufacturer</td><td>KPure (Manufactured by Kaizen Hitech)</td></tr><tr><td>Origin</td><td>Made in Vietnam</td></tr><tr><td>Rated Membrane Capacity</td><td>100 GPD (7 Filtration Stages)</td></tr><tr><td>Feed Water TDS Rating</td><td>Up to 2000 ppm</td></tr><tr><td>Mounting Style</td><td>Wall-hanging bracket (no floor stand or pressure gauge)</td></tr><tr><td>Booster Pump Warranty</td><td>1 Year (KPure Booster Pump)</td></tr><tr><td>Included Accessories</td><td>Storage tank, dedicated faucet, tubing &amp; fittings</td></tr></tbody></table><h2>Model Comparison at a Glance</h2><table><thead><tr><th>Model</th><th>Mounting</th><th>Pressure Gauge</th><th>Price</th></tr></thead><tbody><tr><td><a href=\"/ro-plant/domestic-ro-plant/kpure-100-gpd-7-stage-ro-plant-with-stand-gauge\">KPure 100 GPD 7 Stage (With Stand &amp; Gauge)</a></td><td>Metal floor stand</td><td>Included</td><td>PKR 36,000</td></tr><tr><td><strong>KPure 100 GPD 7 Stage (Wall Hanging)</strong></td><td>Wall bracket</td><td>Not included</td><td>PKR 34,000</td></tr></tbody></table><h2>Payment Terms &amp; Free Delivery</h2><p>Ships free nationwide from our Lahore branch (<strong>91-A Ferozpur Road, Lahore</strong>). Confirmation requires <strong>PKR 20,000 advance payment</strong> with the remaining <strong>PKR 14,000 due on delivery</strong>.</p>",
+      "faqs": [
+        {
+          "question": "Does the Wall Hanging Model include a pressure gauge or floor stand?",
+          "answer": "No. This compact wall-hanging edition omits the metal stand and pressure gauge to mount directly onto your wall at PKR 34,000. If you want a floor stand and live gauge, choose the PKR 36,000 model."
+        },
+        {
+          "question": "Is filtration quality identical between both KPure 100 GPD models?",
+          "answer": "Yes. Both units use the exact same Vietnam-manufactured 7-stage cartridge set, 100 GPD membrane rated up to 2000 ppm TDS, and KPure booster pump."
+        },
+        {
+          "question": "What comes inside the Wall Hanging RO package?",
+          "answer": "Every kit contains the pre-mounted 7-stage bracket unit, pressurized storage tank, sink faucet, food-grade tubing, and KPure booster pump with 1-year warranty."
+        },
+        {
+          "question": "How do payment and free Pakistan delivery work?",
+          "answer": "Delivery across Pakistan is free. Confirm your order with PKR 20,000 advance payment and pay the remaining PKR 14,000 balance upon courier delivery."
+        },
+        {
+          "question": "Can Lahore customers test water or request technician installation?",
+          "answer": "Yes. Visit 91-A Ferozpur Road, Lahore for complimentary water testing or book our Lahore technician team for wall-mount installation and routine cartridge service."
+        }
+      ],
+      "images": [
+        {
+          "id": 2769,
+          "original_url": "/images/products/kpure/wall-hanging/01-complete-kit-960.webp",
+          "local_path": "/images/products/kpure/wall-hanging/01-complete-kit-960.webp",
+          "alt": "KPure 100 GPD 7 Stage RO Plant Wall Hanging Model complete box with tank and accessories",
+          "name": "Complete Kit — Wall Hanging Model"
+        },
+        {
+          "id": 2770,
+          "original_url": "/images/products/kpure/wall-hanging/02-front-wall-mount-960.webp",
+          "local_path": "/images/products/kpure/wall-hanging/02-front-wall-mount-960.webp",
+          "alt": "Front elevation of KPure 100 GPD 7 Stage Wall Hanging RO Plant",
+          "name": "Front View — Wall Bracket Layout"
+        },
+        {
+          "id": 2771,
+          "original_url": "/images/products/kpure/wall-hanging/03-post-cartridges-960.webp",
+          "local_path": "/images/products/kpure/wall-hanging/03-post-cartridges-960.webp",
+          "alt": "KPure inline Post Carbon, Mineral, and Bio-Ceramic upper stage cartridges",
+          "name": "Upper Post-Treatment Cartridges"
+        },
+        {
+          "id": 2772,
+          "original_url": "/images/products/kpure/wall-hanging/04-bracket-housings-960.webp",
+          "local_path": "/images/products/kpure/wall-hanging/04-bracket-housings-960.webp",
+          "alt": "KPure wall-mount bracket angle displaying pre-filter housings",
+          "name": "Wall Bracket & Lower Filter Housings"
+        }
+      ],
+      "featured_image": "/images/products/kpure/wall-hanging/01-complete-kit-640.webp",
+      "featured_image_url": "/images/products/kpure/wall-hanging/01-complete-kit-640.webp",
+      "meta_title": "KPure 100 GPD 7 Stage RO Plant (Wall Hanging Model) Price in Pakistan",
+      "meta_description": "Order KPure 100 GPD 7 Stage RO Plant Wall Hanging Model (Made in Vietnam) for PKR 34,000. Space-saving 7-stage RO for up to 2000 TDS with free nationwide shipping.",
+      "attributes": [
+        { "name": "Capacity", "value": "100 GPD" },
+        { "name": "Stages", "value": "7 Stages (incl. Bio-Ceramic)" },
+        { "name": "Mounting", "value": "Wall Hanging Bracket" },
+        { "name": "Origin", "value": "Made in Vietnam" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,472 @@
+/* ==========================================================================
+   KPure Pakistan - Base Reset, Overflow Guard & Shared UI Primitives
+   ========================================================================== */
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    font-size: 16px;
+    scroll-behavior: auto;
+    max-width: 100%;
+    overflow-x: clip;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--white);
+    color: var(--primary);
+    max-width: 100%;
+    overflow-x: clip;
+    position: relative;
+  }
+
+  button,
+  input,
+  select,
+  optgroup,
+  textarea {
+    font-family: inherit;
+    font-feature-settings: inherit;
+    font-variation-settings: inherit;
+  }
+
+  img,
+  svg,
+  video,
+  canvas {
+    max-width: 100%;
+  }
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+#page-container {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+.section {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+}
+
+/* ─── SCROLL INDICATOR ─── */
+#scroll-indicator {
+  position: fixed;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 2px;
+  height: 72px;
+  background: var(--gray-200);
+  border-radius: 2px;
+  z-index: 100;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+#scroll-indicator-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 22px;
+  background: var(--primary);
+  border-radius: 2px;
+  transform: translate3d(0, 0, 0);
+  transition: height 0.1s ease;
+}
+
+@media (max-width: 768px) {
+  #scroll-indicator {
+    display: none;
+  }
+}
+
+/* ─── START REVEAL OVERLAY (Desktop & Tablet only) ─── */
+#start-overlay {
+  --intro-logo-size: min(56vw, 240px);
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  z-index: 9998;
+  background: transparent;
+  pointer-events: none;
+}
+
+@media (max-width: 767px) {
+  #start-overlay {
+    display: none !important;
+  }
+}
+
+html[data-intro="skip"] #start-overlay {
+  display: none !important;
+}
+
+#start-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  z-index: 9998;
+  background: var(--primary);
+  pointer-events: auto;
+  will-change: transform;
+}
+
+#start-reveal-bloom {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(227, 245, 240, 0.9) 0%,
+    rgba(143, 188, 176, 0.36) 38%,
+    rgba(255, 255, 255, 0) 68%
+  );
+  will-change: transform, opacity;
+}
+
+#start-logo-flight {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  z-index: 10002;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+#start-logo-box {
+  width: var(--intro-logo-size);
+  height: var(--intro-logo-size);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  will-change: transform, opacity;
+}
+
+/* ─── GPU-COMPOSITED KPURE CIRCULAR MARK ─── */
+.kpure-mark-shell {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.kpure-outer-chamber {
+  position: absolute;
+  inset: 3%;
+  border-radius: 9999px;
+  overflow: hidden;
+  isolation: isolate;
+  contain: layout paint style;
+  box-shadow: 0 6px 18px rgba(var(--primary-rgb), 0.16);
+  transform: translateZ(0);
+}
+
+.kpure-outer-chamber.is-static {
+  box-shadow: none;
+}
+
+.kpure-logo-rim {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: rgba(143, 188, 176, 0.14);
+  box-shadow: inset 0 0 0 1.5px rgba(143, 188, 176, 0.65);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.kpure-water-riser {
+  position: absolute;
+  inset: -22%;
+  will-change: transform;
+}
+
+.kpure-water-slosh {
+  position: absolute;
+  inset: 0;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+.kpure-photo-clip {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.kpure-counter-tilt,
+.kpure-counter-y {
+  position: absolute;
+  inset: 0;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+.kpure-photo-anchor {
+  position: absolute;
+  inset: 15.278%;
+}
+
+.kpure-real-water-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.kpure-real-water-shimmer {
+  position: absolute;
+  inset: -3%;
+  width: 106%;
+  height: 106%;
+  display: block;
+  object-fit: cover;
+  opacity: 0.34;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.kpure-wave-crest-wrap {
+  position: absolute;
+  top: -18px;
+  left: 0;
+  right: 0;
+  height: 34px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.kpure-wave-band {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 200%;
+  height: 100%;
+  will-change: transform;
+}
+
+.kpure-wave-band.is-back {
+  top: -2px;
+  opacity: 0.9;
+}
+
+.kpure-wave-band.is-front {
+  top: 2px;
+}
+
+.kpure-wave-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.kpure-water-glow {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  box-shadow: inset 0 0 18px 2px rgba(203, 232, 224, 0.85);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.kpure-inner-badge {
+  position: absolute;
+  top: 14.8%;
+  left: 14.8%;
+  width: 70.4%;
+  height: 70.4%;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 1.5px solid #cfe4de;
+  box-shadow: 0 4px 14px rgba(var(--primary-rgb), 0.24);
+  z-index: 2;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  will-change: transform, opacity;
+}
+
+.kpure-inner-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+#start-logo-box .kpure-logo-inner,
+#start-logo-box .kpure-logo-rim {
+  opacity: 0;
+}
+
+@media (max-width: 640px) {
+  #start-overlay {
+    --intro-logo-size: min(54vw, 184px);
+  }
+}
+
+/* ─── WORD SPLIT CONTAINERS ─── */
+.word-wrap {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+}
+
+.word {
+  display: inline-block;
+  transform: translateY(100%);
+}
+
+/* ─── SHARED BUTTON PRIMITIVES ─── */
+.btn-primary {
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--white);
+  background: var(--primary);
+  padding: 12px 24px;
+  border: 1.5px solid var(--primary);
+  border-radius: 4px;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease, border-color 0.25s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn-primary:hover {
+  background: var(--secondary);
+  border-color: var(--secondary);
+  color: var(--primary);
+  transform: translateY(-1px);
+}
+
+.btn-ghost {
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--gray-600);
+  text-decoration: none;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  transition: color 0.2s ease;
+  border-bottom: 1px solid transparent;
+  padding: 6px 0;
+}
+
+.btn-ghost:hover {
+  color: var(--primary);
+  border-bottom-color: var(--primary);
+}
+
+@media (max-width: 480px) {
+  .btn-primary {
+    font-size: 12.5px;
+    padding: 10px 16px;
+    max-width: 100%;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .btn-ghost {
+    font-size: 12.5px;
+    max-width: 100%;
+    white-space: normal;
+  }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+.kp-sale-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #dc2626;
+  border: 1px solid #b91c1c;
+  color: #ffffff;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.25;
+  border-radius: 999px;
+  box-shadow: 0 3px 10px rgba(220, 38, 38, 0.24);
+}
+
+.kp-price-cut {
+  position: relative;
+  display: inline-block;
+  padding: 0 3px;
+  font-weight: 600;
+  color: #475569;
+  line-height: 1.15;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  text-decoration: none;
+}
+
+.kp-price-cut::after {
+  content: '';
+  position: absolute;
+  left: -1px;
+  right: -1px;
+  top: 50%;
+  height: 1.6px;
+  border-radius: 999px;
+  background: rgba(220, 38, 38, 0.92);
+  transform: translateY(-50%) rotate(-9deg);
+  transform-origin: center;
+  pointer-events: none;
+}
