@@ -1,0 +1,188 @@
+/* ==========================================================================
+   KPure Pakistan - Pinned Z-Axis 7-Membrane Optical Tunnel Section
+   ========================================================================== */
+
+#pure-section {
+  position: relative;
+  background: var(--primary);
+  min-height: 88vh;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: 48px;
+  overflow: hidden;
+  padding: 88px 64px;
+}
+
+#pure-bg-text { display: none; }
+
+#pure-content {
+  position: relative;
+  z-index: 3;
+  max-width: 560px;
+  order: 1;
+}
+
+#pure-tag {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--secondary);
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+#pure-tag::before { content: ''; width: 22px; height: 2px; background: var(--secondary); }
+
+#pure-heading {
+  font-size: clamp(26px, 4.8vw, 64px);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+  color: var(--white);
+  margin-bottom: 18px;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+#pure-sub {
+  font-size: 14.5px;
+  color: rgba(255, 255, 255, 0.86);
+  line-height: 1.66;
+  margin-bottom: 28px;
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+#pure-badges { display: flex; flex-wrap: wrap; gap: 8px; }
+.pure-badge {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #ffffff;
+  background: rgba(143, 188, 176, 0.14);
+  border: 1px solid rgba(143, 188, 176, 0.42);
+  border-radius: 6px;
+  padding: 7px 12px;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: border-color 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+}
+.pure-badge:hover { border-color: var(--secondary); background: var(--secondary); color: var(--primary); }
+
+#pure-tunnel-stage {
+  position: relative;
+  order: 2;
+  min-height: 500px;
+  border-radius: 18px;
+  border: 1px solid rgba(143, 188, 176, 0.28);
+  background: radial-gradient(circle at 58% 50%, rgba(21, 56, 86, 0.92) 0%, #071320 100%);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 22px;
+}
+
+#pure-tunnel-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+#pure-telemetry-hud {
+  position: relative;
+  z-index: 2;
+  background: rgba(7, 19, 32, 0.78);
+  border: 1px solid rgba(143, 188, 176, 0.34);
+  border-radius: 12px;
+  padding: 16px 18px;
+  backdrop-filter: blur(8px);
+}
+
+.pure-hud-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.pure-hud-stage-badge {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--secondary);
+}
+.pure-hud-tds {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--white);
+  background: rgba(143, 188, 176, 0.22);
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-variant-numeric: tabular-nums;
+}
+.pure-hud-title { font-size: 18px; font-weight: 700; color: var(--white); margin-bottom: 4px; }
+.pure-hud-role { font-size: 12.5px; color: rgba(255, 255, 255, 0.78); margin-bottom: 4px; }
+.pure-hud-interval { font-size: 11px; font-weight: 600; color: var(--secondary); margin-bottom: 12px; }
+
+.pure-stage-rail {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.pure-stage-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 9px;
+  border-radius: 6px;
+  border: 1px solid rgba(143, 188, 176, 0.28);
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 10.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.pure-stage-pill.is-active {
+  background: var(--secondary);
+  border-color: var(--secondary);
+  color: var(--primary);
+}
+.pure-stage-num { font-weight: 800; }
+
+@media (max-width: 1120px) {
+  #pure-section {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+}
+
+@media (max-width: 768px) {
+  #pure-section { padding: 56px 20px; min-height: auto; }
+  #pure-tunnel-stage { min-height: 360px; }
+}
+
+@media (max-width: 767px) {
+  #pure-heading, #pure-sub, .pure-badge {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .pure-stage-label { display: none; }
+}
+
+@media (max-width: 480px) {
+  #pure-section { padding: 44px 14px; }
+}
+
+html[data-home-lite="1"] #pure-heading,
+html[data-home-lite="1"] #pure-sub,
+html[data-home-lite="1"] .pure-badge { opacity: 1 !important; transform: none !important; }
+html[data-home-lite="1"] #pure-tunnel-canvas { display: none; }

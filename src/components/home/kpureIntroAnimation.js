@@ -56,11 +56,13 @@ export function playKPureIntro(gsap, refs, { onRevealHero, onComplete } = {}) {
   const overlay = refs?.overlay || document.getElementById('start-overlay')
   const backdrop = refs?.backdrop || document.getElementById('start-backdrop')
   const bloom = refs?.bloom || document.getElementById('start-reveal-bloom')
+  const meniscus = refs?.meniscus || document.getElementById('start-meniscus-seam')
   const flightStage = refs?.flightStage || document.getElementById('start-logo-flight')
   const burst = refs?.burst || document.getElementById('start-collision-burst')
   const wordGroup = refs?.wordGroup || document.getElementById('start-wordmark-group')
   const letterK = refs?.letterK || document.getElementById('start-letter-k')
   const wordPure = refs?.wordPure || document.getElementById('start-word-pure')
+  const meniscusDisp = document.getElementById('kpure-intro-disp')
 
   if (!overlay || !backdrop || !wordGroup || !letterK || !wordPure) {
     if (overlay) overlay.style.display = 'none'
@@ -76,11 +78,12 @@ export function playKPureIntro(gsap, refs, { onRevealHero, onComplete } = {}) {
   const vh = window.innerHeight || 800
 
   gsap.set(overlay, { display: 'block', opacity: 1 })
+  document.getElementById('header-logo')?.classList?.add('header-logo--intro-pending')
   gsap.set(backdrop, { yPercent: 0, backgroundColor: activePrimary, force3D: true })
   if (flightStage) gsap.set(flightStage, { opacity: 1 })
   if (bloom) gsap.set(bloom, { opacity: 0, scale: 0.65, force3D: true })
+  if (meniscus) gsap.set(meniscus, { opacity: 0, scaleY: 0.5, force3D: true })
 
-  // Elements sit in centered layout while CSS visibility:hidden prevents pre-hydration flicker.
   gsap.set(wordGroup, {
     x: 0,
     y: 0,
@@ -140,11 +143,8 @@ export function playKPureIntro(gsap, refs, { onRevealHero, onComplete } = {}) {
     },
   })
 
-  // Phase 1 (0.10s -> 0.58s): K rockets in from left edge, PURE rockets in from right edge.
   tl.to(letterK, { x: 0, duration: 0.48, ease: 'power2.in', force3D: true }, 0.1)
     .to(wordPure, { x: 0, duration: 0.48, ease: 'power2.in', force3D: true }, 0.1)
-
-    // Phase 2 (0.58s): Center collision physics -> upright snap, compression squash, mint impact burst & rebound.
     .to(letterK, { skewX: 0, scaleX: 1, duration: 0.14, ease: 'power4.out', force3D: true }, 0.58)
     .to(wordPure, { skewX: 0, scaleX: 1, duration: 0.14, ease: 'power4.out', force3D: true }, 0.58)
     .to(
@@ -178,7 +178,30 @@ export function playKPureIntro(gsap, refs, { onRevealHero, onComplete } = {}) {
     )
   }
 
-  // Phase 3 (1.06s -> 1.70s): United KPURE wordmark climbs upward and exits off the top edge, curtain wipes upward.
+  if (meniscus) {
+    tl.to(
+      meniscus,
+      { opacity: 0.95, scaleY: 1.25, duration: 0.24, ease: 'power2.out', force3D: true },
+      1.06
+    ).to(
+      meniscus,
+      { opacity: 0, scaleY: 0.7, duration: 0.32, ease: 'power2.in', force3D: true },
+      1.36
+    )
+  }
+
+  if (meniscusDisp) {
+    tl.to(
+      meniscusDisp,
+      { attr: { scale: 26 }, duration: 0.24, ease: 'power2.out' },
+      1.08
+    ).to(
+      meniscusDisp,
+      { attr: { scale: 0 }, duration: 0.32, ease: 'power2.inOut' },
+      1.34
+    )
+  }
+
   tl.to(wordGroup, { y: exitUpY, duration: 0.56, ease: 'power4.inOut', force3D: true }, 1.06)
     .to(backdrop, { yPercent: -100, duration: 0.56, ease: 'power4.inOut', force3D: true }, 1.12)
     .call(() => {
@@ -191,6 +214,10 @@ export function playKPureIntro(gsap, refs, { onRevealHero, onComplete } = {}) {
     kill: () => {
       isKilled = true
       tl.kill()
+      if (meniscusDisp?.setAttribute) meniscusDisp.setAttribute('scale', '0')
+      if (overlay?.style) overlay.style.display = 'none'
+      const headerLogo = document.getElementById('header-logo')
+      headerLogo?.classList?.remove('header-logo--intro-pending')
     },
   }
 }

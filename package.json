@@ -10,6 +10,7 @@
     "test": "node --test tests/*.test.mjs",
     "assets:fetch": "node scripts/fetch-product-images.mjs",
     "assets:generate": "node scripts/generate-brand-assets.mjs",
+    "assets:optical": "node scripts/generate-optical-assets.mjs",
     "r2:sync": "node scripts/sync-r2.mjs",
     "cf:build": "opennextjs-cloudflare build",
     "cf:preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",

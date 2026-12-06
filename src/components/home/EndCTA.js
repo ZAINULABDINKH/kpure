@@ -1,10 +1,14 @@
 import IntentLink from '../common/IntentLink'
 import { SITE_INFO } from '@/lib/siteInfo'
 import { CrossIcon } from './Icons'
+import WaterTableCanvas from './WaterTableCanvas'
 
 export default function EndCTA() {
   return (
     <section id="end-section" className="section">
+      <WaterTableCanvas />
+      <div id="end-water-watermark" aria-hidden="true" />
+
       <div id="end-cross-tl" aria-hidden="true"><CrossIcon /></div>
       <div id="end-cross-tr" aria-hidden="true"><CrossIcon /></div>
       <div id="end-cross-br" aria-hidden="true"><CrossIcon /></div>

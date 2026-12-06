@@ -139,6 +139,26 @@ html[data-intro="skip"] #start-overlay {
   will-change: transform;
 }
 
+#start-meniscus-seam {
+  position: absolute;
+  left: -4%;
+  right: -4%;
+  bottom: -24px;
+  height: 44px;
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  background: linear-gradient(
+    180deg,
+    rgba(143, 188, 176, 0.72) 0%,
+    rgba(227, 245, 240, 0.92) 55%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  filter: url(#kpure-intro-meniscus-filter);
+  box-shadow: 0 8px 28px rgba(143, 188, 176, 0.45);
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
 #start-reveal-bloom {
   position: fixed;
   top: 0;
